@@ -1,13 +1,66 @@
-<mujoco model="PSM1">
-  <compiler angle="radian" boundmass="0.01" boundinertia="1e-5"/>
-
+<!-- da Vinci Xi Cadiere Forceps, REF 471049. Geometria estimada por fotogrametria (ver README.md).
+     Mesma arvore de corpos, juntas e atuadores de yuri-nunes0/endowrist/mjmodel.xml (derivado de jhu-dvrk/dvrk_model, MIT). -->
+<mujoco model="cadiere_471049">
+  <compiler angle="radian" meshdir="meshes" boundmass="1e-4" boundinertia="1e-9"/>
   <option timestep="0.001" integrator="implicitfast" iterations="50" gravity="0 0 -9.81"/>
+  <statistic center="0 0 0.2" extent="0.6"/>
+  <visual>
+    <global offwidth="1920" offheight="1440" fovy="35"/>
+    <quality shadowsize="8192" offsamples="8"/>
+    <map znear="0.005" zfar="20"/>
+    <headlight ambient=".32 .32 .33" diffuse=".35 .35 .35" specular=".25 .25 .25"/>
+  </visual>
 
   <default>
     <joint damping="0.1" armature="0.01"/>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <!-- contype 2 / conaffinity 1: toca objetos externos padrao, nunca a si mesma -->
+    <default class="collision"><geom contype="2" conaffinity="1" group="3" mass="0" rgba=".1 .8 .3 .35" friction="1 .005 .0001" condim="4"/></default>
   </default>
 
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".86 .87 .88" rgb2=".60 .62 .65" width="256" height="1536"/>
+    <material name="carbon" rgba=".105 .105 .115 1" specular="0.35" shininess="0.35"/>
+    <material name="black_plastic" rgba=".055 .055 .06 1" specular="0.25" shininess="0.25"/>
+    <material name="steel" rgba=".62 .61 .59 1" specular="0.95" shininess="0.55"/>
+    <material name="steel_dark" rgba=".30 .29 .28 1" specular="0.8" shininess="0.5"/>
+    <material name="steel_bright" rgba=".74 .73 .71 1" specular="1" shininess="0.75"/>
+    <material name="cable" rgba=".33 .33 .35 1" specular="0.7" shininess="0.4"/>
+    <material name="dark" rgba=".02 .02 .02 1" specular="0" shininess="0"/>
+    <material name="base_grey" rgba=".15 .15 .16 1" specular="0.15" shininess="0.15"/>
+    <material name="brass" rgba=".55 .47 .33 1" specular="0.6" shininess="0.5"/>
+    <material name="white_gloss" rgba=".93 .93 .92 1" specular="0.55" shininess="0.8"/>
+    <material name="button_grey" rgba=".19 .19 .21 1" specular="0.3" shininess="0.3"/>
+    <material name="disc_white" rgba=".84 .83 .85 1" specular="0.25" shininess="0.3"/>
+    <material name="disc_blue" rgba=".76 .81 .86 1" specular="0.25" shininess="0.3"/>
+    <material name="ink" rgba=".2 .2 .21 1" specular="0" shininess="0"/>
+
+    <mesh name="shaft" file="shaft.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="sleeve" file="sleeve.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="clevis_proximal" file="clevis_proximal.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="cuff_bore" file="cuff_bore.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="pin_pitch" file="pin_pitch.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="cables_roll" file="cables_roll.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="clevis_distal" file="clevis_distal.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="pin_yaw" file="pin_yaw.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="idler_screws" file="idler_screws.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="pulleys" file="pulleys.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="cables_pitch" file="cables_pitch.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="jaw_2" file="jaw_2.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="jaw_1" file="jaw_1.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="base_plate" file="base_plate.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="coin" file="coin.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="shell" file="shell.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="buttons" file="buttons.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="top_insert" file="top_insert.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="discs" file="discs.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="discs_gear" file="discs_gear.obj" scale=".001 .001 .001" inertia="exact"/>
+    <mesh name="label_text" file="label_text.obj" scale=".001 .001 .001" inertia="shell"/>
+  </asset>
+
   <worldbody>
+    <light directional="true" pos="0 0 2" dir="-.4 .6 -1" diffuse=".55 .55 .53" specular=".6 .6 .6"/>
+    <light directional="true" pos="0 0 2" dir=".7 -.3 -.35" diffuse=".28 .29 .32" specular=".4 .4 .4" castshadow="false"/>
     <body name="PSM1_RCM_link">
       <body name="PSM1_RCM_yaw_link">
         <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
@@ -15,43 +68,71 @@
           <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
           <body name="PSM1_adaptor_link" pos="0 0 0.4826" quat="0 0.707107 -0.707107 0">
             <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
-            <body name="pinca_x_link" pos="0 0 0">
+            <body name="pinca_x_link">
               <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
               <joint name="pos_x" type="slide" axis="1 0 0" range="-1 1"/>
-
-              <body name="pinca_y_link" pos="0 0 0">
+              <body name="pinca_y_link">
                 <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
                 <joint name="pos_y" type="slide" axis="0 1 0" range="-1 1"/>
-
-                <body name="pinca_z_link" pos="0 0 0">
+                <body name="pinca_z_link">
                   <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
                   <joint name="pos_z" type="slide" axis="0 0 1" range="-1 1"/>
 
-                  <geom name="base" type="box" size="0.045 0.025 0.03" pos="-0.005 0 -0.1196" mass="0" contype="0" conaffinity="0" rgba="0.1 0.45 1.0 1"/>
+                  <!-- carcaca: face dos discos a L_PIVOT = 0.532 m do eixo de pitch -->
+                  <body name="housing_link" pos="-0.025 0 -0.0650">
+                    <geom class="visual" name="v_base_plate" mesh="base_plate" material="base_grey" mass="0"/>
+                    <geom class="visual" name="v_coin" mesh="coin" material="brass" mass="0"/>
+                    <geom class="visual" name="v_shell" mesh="shell" material="white_gloss" mass="0"/>
+                    <geom class="visual" name="v_buttons" mesh="buttons" material="button_grey" mass="0"/>
+                    <geom class="visual" name="v_top_insert" mesh="top_insert" material="button_grey" mass="0"/>
+                    <geom class="visual" name="v_discs" mesh="discs" material="disc_white" mass="0"/>
+                    <geom class="visual" name="v_discs_gear" mesh="discs_gear" material="disc_blue" mass="0"/>
+                    <geom class="visual" name="v_label_text" mesh="label_text" material="ink" mass="0"/>
+                    <geom class="collision" name="c_housing" type="box" size="0.0395 0.0232 0.0285" pos="0.0205 0 -0.0285"/>
+                  </body>
 
                   <body name="PSM1_roll_link" pos="-0.025 0 0.467">
                     <joint name="roll" range="-4.53786 4.53786" actuatorfrcrange="-1000 1000"/>
-                    <geom size="0.0043725 0.279812" pos="0 0 -0.27678" quat="0 1 0 0" type="cylinder" rgba="1.0 0.45 0.0 1"/>
+                    <geom class="visual" name="v_shaft" mesh="shaft" material="carbon" density="1600"/>
+                    <geom class="visual" name="v_sleeve" mesh="sleeve" material="black_plastic" density="1200"/>
+                    <geom class="visual" name="v_clevis_proximal" mesh="clevis_proximal" material="steel" density="7900"/>
+                    <geom class="visual" name="v_cuff_bore" mesh="cuff_bore" material="dark" mass="0"/>
+                    <geom class="visual" name="v_pin_pitch" mesh="pin_pitch" material="steel_dark" density="7900"/>
+                    <geom class="visual" name="v_cables_roll" mesh="cables_roll" material="cable" mass="0"/>
+                    <geom class="collision" name="c_shaft" type="capsule" size="0.00423" fromto="0 0 -0.528 0 0 -0.0045"/>
                     <body name="PSM1_wrist_pitch_link" quat="0.5 -0.5 -0.5 -0.5">
                       <joint name="wrist_pitch" range="-1.39626 1.39626" actuatorfrcrange="-1000 1000"/>
-                      <geom size="0.00314775 0.0072637 0.00319285" pos="0.0042213 -1.255e-05 -3.155e-05" quat="0.5 -0.5 0.5 0.5" type="box" rgba="1.0 0.85 0.0 1"/>
+                      <geom class="visual" name="v_clevis_distal" mesh="clevis_distal" material="steel" density="7900"/>
+                      <geom class="visual" name="v_pin_yaw" mesh="pin_yaw" material="steel_dark" density="7900"/>
+                      <geom class="visual" name="v_pulleys" mesh="pulleys" material="steel_bright" density="7900"/>
+                      <geom class="visual" name="v_idler_screws" mesh="idler_screws" material="steel_dark" density="7900"/>
+                      <geom class="visual" name="v_cables_pitch" mesh="cables_pitch" material="cable" mass="0"/>
+                      <geom class="collision" name="c_wrist" type="capsule" size="0.0032" fromto="0.001 0 0 0.0075 0 0"/>
                       <body name="PSM1_wrist_yaw_link" pos="0.0091 0 0" quat="0.5 -0.5 -0.5 -0.5">
+                        <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9"/>
                         <joint name="wrist_yaw" range="-1.39626 1.39626" actuatorfrcrange="-1000 1000"/>
-                        <site name="gripper_tip" type="sphere" pos="5e-7 0.009652 0" size="0.0005" rgba="1 0 0 1"/>
-                        <geom size="0.0006145 0.000615 0.0027305" pos="5e-07 0 -0.0001145" type="box" rgba="0.0 0.85 0.9 1"/>
+                        <site name="gripper_tip" type="sphere" pos="0 0.0193 0" size="0.0004" rgba="1 0 0 1" group="4"/>
                         <body name="PSM1_jaw_link">
-                          <inertial pos="0 0 0" mass="0.001" diaginertia="1e-06 1e-06 1e-06"/>
+                          <inertial pos="0 0 0" mass="1e-4" diaginertia="1e-9 1e-9 1e-9"/>
                           <joint name="jaw" range="-0.349066 1.39626" actuatorfrcrange="-1000 1000"/>
                         </body>
                         <body name="PSM1_jaw_1_link">
                           <joint name="jaw_1" range="-1.5707 1.5707" actuatorfrcrange="-1000 1000"/>
-                          <geom size="0.0024125 0.0060325 0.0015" pos="5e-07 0.0036195 0.000469" type="box" rgba="0.05 0.85 0.35 1"/>
+                          <geom class="visual" name="v_jaw_1" mesh="jaw_1" material="steel" density="7900"/>
+                          <geom class="collision" name="c_jaw1_bar_a" type="box" size="0.00065 0.00585 0.00052" pos="-0.00065 0.01135 0.00213"/>
+                          <geom class="collision" name="c_jaw1_bar_b" type="box" size="0.00065 0.00585 0.00052" pos="-0.00065 0.01135 -0.00213"/>
+                          <geom class="collision" name="c_jaw1_tip" type="box" size="0.00055 0.00095 0.00180" pos="-0.00055 0.01815 0.00000"/>
+                          <geom class="collision" name="c_jaw1_root" type="box" size="0.00095 0.00155 0.00190" pos="-0.00095 0.00455 0.00000"/>
                         </body>
                         <body name="PSM1_jaw_2_link">
                           <joint name="jaw_2" range="-1.5707 1.5707" actuatorfrcrange="-1000 1000"/>
-                          <geom size="0.0024125 0.0060325 0.0015" pos="-5e-07 0.0036195 -0.0004945" type="box" rgba="0.95 0.15 0.65 1"/>
+                          <geom class="visual" name="v_jaw_2" mesh="jaw_2" material="steel" density="7900"/>
+                          <geom class="collision" name="c_jaw2_bar_a" type="box" size="0.00065 0.00585 0.00052" pos="0.00065 0.01135 0.00213"/>
+                          <geom class="collision" name="c_jaw2_bar_b" type="box" size="0.00065 0.00585 0.00052" pos="0.00065 0.01135 -0.00213"/>
+                          <geom class="collision" name="c_jaw2_tip" type="box" size="0.00055 0.00095 0.00180" pos="0.00055 0.01815 0.00000"/>
+                          <geom class="collision" name="c_jaw2_root" type="box" size="0.00095 0.00155 0.00190" pos="0.00095 0.00455 0.00000"/>
                         </body>
-                        <body name="PSM1_tool_tip_link" pos="0 0.0102 0" quat="0.5 -0.5 0.5 0.5"/>
+                        <body name="PSM1_tool_tip_link" pos="0 0.0193 0" quat="0.5 -0.5 0.5 0.5"/>
                       </body>
                     </body>
                   </body>
@@ -59,7 +140,6 @@
                 </body>
               </body>
             </body>
-
           </body>
         </body>
       </body>

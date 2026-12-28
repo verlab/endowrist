@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!-- Gerado por cad/gerar_urdf.py a partir de mjmodel.xml. Unidades: m, kg, rad.
+     Referencial base: eixo da haste, no plano da face dos discos; +z distal. -->
+<robot name="endowrist_471049">
+  <mujoco><compiler meshdir="../meshes" discardvisual="false" fusestatic="false" boundmass="1e-6" boundinertia="1e-10"/></mujoco>
+  <material name="carbon"><color rgba="0.105 0.105 0.115 1"/></material>
+  <material name="black_plastic"><color rgba="0.055 0.055 0.06 1"/></material>
+  <material name="steel"><color rgba="0.62 0.61 0.59 1"/></material>
+  <material name="steel_dark"><color rgba="0.3 0.29 0.28 1"/></material>
+  <material name="steel_bright"><color rgba="0.74 0.73 0.71 1"/></material>
+  <material name="cable"><color rgba="0.33 0.33 0.35 1"/></material>
+  <material name="dark"><color rgba="0.02 0.02 0.02 1"/></material>
+  <material name="base_grey"><color rgba="0.15 0.15 0.16 1"/></material>
+  <material name="brass"><color rgba="0.55 0.47 0.33 1"/></material>
+  <material name="white_gloss"><color rgba="0.93 0.93 0.92 1"/></material>
+  <material name="button_grey"><color rgba="0.19 0.19 0.21 1"/></material>
+  <material name="disc_white"><color rgba="0.84 0.83 0.85 1"/></material>
+  <material name="disc_blue"><color rgba="0.76 0.81 0.86 1"/></material>
+  <material name="ink"><color rgba="0.2 0.2 0.21 1"/></material>
+  <link name="housing_link">
+    <visual name="base_plate"><geometry><mesh filename="../meshes/base_plate.obj" scale="0.001 0.001 0.001"/></geometry><material name="base_grey"/></visual>
+    <visual name="coin"><geometry><mesh filename="../meshes/coin.obj" scale="0.001 0.001 0.001"/></geometry><material name="brass"/></visual>
+    <visual name="shell"><geometry><mesh filename="../meshes/shell.obj" scale="0.001 0.001 0.001"/></geometry><material name="white_gloss"/></visual>
+    <visual name="buttons"><geometry><mesh filename="../meshes/buttons.obj" scale="0.001 0.001 0.001"/></geometry><material name="button_grey"/></visual>
+    <visual name="top_insert"><geometry><mesh filename="../meshes/top_insert.obj" scale="0.001 0.001 0.001"/></geometry><material name="button_grey"/></visual>
+    <visual name="discs"><geometry><mesh filename="../meshes/discs.obj" scale="0.001 0.001 0.001"/></geometry><material name="disc_white"/></visual>
+    <visual name="discs_gear"><geometry><mesh filename="../meshes/discs_gear.obj" scale="0.001 0.001 0.001"/></geometry><material name="disc_blue"/></visual>
+    <visual name="label_text"><geometry><mesh filename="../meshes/label_text.obj" scale="0.001 0.001 0.001"/></geometry><material name="ink"/></visual>
+    <collision name="housing_col"><origin xyz="0.0205 0 -0.0285" rpy="0 0 0"/><geometry><box size="0.079 0.0464 0.057"/></geometry></collision>
+  </link>
+  <link name="roll_link">
+    <inertial><origin xyz="2.94565e-09 1.34134e-06 -0.258565" rpy="1.27304e-05 1.76045e-08 1.67173e-05"/><mass value="0.0183844"/><inertia ixx="0.000524" iyy="0.000524" izz="2.809e-07" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual name="shaft"><geometry><mesh filename="../meshes/shaft.obj" scale="0.001 0.001 0.001"/></geometry><material name="carbon"/></visual>
+    <visual name="sleeve"><geometry><mesh filename="../meshes/sleeve.obj" scale="0.001 0.001 0.001"/></geometry><material name="black_plastic"/></visual>
+    <visual name="clevis_proximal"><geometry><mesh filename="../meshes/clevis_proximal.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel"/></visual>
+    <visual name="cuff_bore"><geometry><mesh filename="../meshes/cuff_bore.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual name="pin_pitch"><geometry><mesh filename="../meshes/pin_pitch.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel_dark"/></visual>
+    <visual name="cables_roll"><geometry><mesh filename="../meshes/cables_roll.obj" scale="0.001 0.001 0.001"/></geometry><material name="cable"/></visual>
+    <collision name="shaft_col"><origin xyz="0 0 -0.26625" rpy="3.14159 0 0"/><geometry><cylinder radius="0.00423" length="0.5235"/></geometry></collision>
+  </link>
+  <link name="wrist_pitch_link">
+    <inertial><origin xyz="0.00348217 -6.21537e-11 0" rpy="1.5708 -1.39631 1.5708"/><mass value="0.00188855"/><inertia ixx="2.577e-08" iyy="2.206e-08" izz="1.094e-08" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual name="clevis_distal"><geometry><mesh filename="../meshes/clevis_distal.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel"/></visual>
+    <visual name="pin_yaw"><geometry><mesh filename="../meshes/pin_yaw.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel_dark"/></visual>
+    <visual name="pulleys"><geometry><mesh filename="../meshes/pulleys.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel_bright"/></visual>
+    <visual name="idler_screws"><geometry><mesh filename="../meshes/idler_screws.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel_dark"/></visual>
+    <visual name="cables_pitch"><geometry><mesh filename="../meshes/cables_pitch.obj" scale="0.001 0.001 0.001"/></geometry><material name="cable"/></visual>
+    <collision name="wrist_col"><origin xyz="0.00425 0 0" rpy="0 -1.5708 0"/><geometry><cylinder radius="0.0032" length="0.0065"/></geometry></collision>
+  </link>
+  <link name="wrist_yaw_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.0001"/><inertia ixx="1e-09" iyy="1e-09" izz="1e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <link name="jaw_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.0001"/><inertia ixx="1e-09" iyy="1e-09" izz="1e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <link name="jaw_1_link">
+    <inertial><origin xyz="-0.000745546 0.00693035 -0.000259086" rpy="1.62328 -0.0916052 0.0127492"/><mass value="0.00088309"/><inertia ixx="3.409e-08" iyy="3.261e-08" izz="2.863e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual name="jaw_1"><geometry><mesh filename="../meshes/jaw_1.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel"/></visual>
+    <collision name="jaw1_bar_a_col"><origin xyz="-0.00065 0.01135 0.00213" rpy="0 0 0"/><geometry><box size="0.0013 0.0117 0.00104"/></geometry></collision>
+    <collision name="jaw1_bar_b_col"><origin xyz="-0.00065 0.01135 -0.00213" rpy="0 0 0"/><geometry><box size="0.0013 0.0117 0.00104"/></geometry></collision>
+    <collision name="jaw1_tip_col"><origin xyz="-0.00055 0.01815 0" rpy="0 0 0"/><geometry><box size="0.0011 0.0019 0.0036"/></geometry></collision>
+    <collision name="jaw1_root_col"><origin xyz="-0.00095 0.00455 0" rpy="0 0 0"/><geometry><box size="0.0019 0.0031 0.0038"/></geometry></collision>
+  </link>
+  <link name="jaw_2_link">
+    <inertial><origin xyz="0.000746516 0.00695205 0.00025942" rpy="1.51844 -0.0924185 -0.0121848"/><mass value="0.00088185"/><inertia ixx="3.425e-08" iyy="3.277e-08" izz="2.86e-09" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual name="jaw_2"><geometry><mesh filename="../meshes/jaw_2.obj" scale="0.001 0.001 0.001"/></geometry><material name="steel"/></visual>
+    <collision name="jaw2_bar_a_col"><origin xyz="0.00065 0.01135 0.00213" rpy="0 0 0"/><geometry><box size="0.0013 0.0117 0.00104"/></geometry></collision>
+    <collision name="jaw2_bar_b_col"><origin xyz="0.00065 0.01135 -0.00213" rpy="0 0 0"/><geometry><box size="0.0013 0.0117 0.00104"/></geometry></collision>
+    <collision name="jaw2_tip_col"><origin xyz="0.00055 0.01815 0" rpy="0 0 0"/><geometry><box size="0.0011 0.0019 0.0036"/></geometry></collision>
+    <collision name="jaw2_root_col"><origin xyz="0.00095 0.00455 0" rpy="0 0 0"/><geometry><box size="0.0019 0.0031 0.0038"/></geometry></collision>
+  </link>
+  <link name="tool_tip_link"/>
+  <joint name="roll" type="revolute"><parent link="housing_link"/><child link="roll_link"/><origin xyz="0 0 0.532" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-4.53786" upper="4.53786" effort="5" velocity="10"/><dynamics damping="0.1" friction="0"/></joint>
+  <joint name="wrist_pitch" type="revolute"><parent link="roll_link"/><child link="wrist_pitch_link"/><origin xyz="0 0 0" rpy="-1.5708 -1.5708 0"/><axis xyz="0 0 1"/><limit lower="-1.39626" upper="1.39626" effort="5" velocity="10"/><dynamics damping="0.1" friction="0"/></joint>
+  <joint name="wrist_yaw" type="revolute"><parent link="wrist_pitch_link"/><child link="wrist_yaw_link"/><origin xyz="0.0091 0 0" rpy="-1.5708 -1.5708 0"/><axis xyz="0 0 1"/><limit lower="-1.39626" upper="1.39626" effort="5" velocity="10"/><dynamics damping="0.1" friction="0"/></joint>
+  <joint name="jaw" type="revolute"><parent link="wrist_yaw_link"/><child link="jaw_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.349066" upper="1.39626" effort="5" velocity="10"/><dynamics damping="0.1" friction="0"/></joint>
+  <joint name="jaw_1" type="revolute"><parent link="wrist_yaw_link"/><child link="jaw_1_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.174533" upper="0.69813" effort="5" velocity="10"/><dynamics damping="0.1" friction="0"/><mimic joint="jaw" multiplier="0.5" offset="0"/></joint>
+  <joint name="jaw_2" type="revolute"><parent link="wrist_yaw_link"/><child link="jaw_2_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.69813" upper="0.174533" effort="5" velocity="10"/><dynamics damping="0.1" friction="0"/><mimic joint="jaw" multiplier="-0.5" offset="0"/></joint>
+  <joint name="tool_tip" type="fixed"><parent link="wrist_yaw_link"/><child link="tool_tip_link"/><origin xyz="0 0.0193 0" rpy="-1.5708 1.5708 0"/></joint>
+</robot>

@@ -74,7 +74,7 @@ def kinematic_model(q_roll, q_pitch, q_yaw, pos_x, pos_y, pos_z):
 
     T_B3 = T_B0 @ A1 @ A2 @ A3
 
-    p_virtual = np.array([5e-7, 0.009652, 0.0])
+    p_virtual = np.array([0.0, 0.0193, 0.0])  # ponta da Cadiere 471049 (420006: 0.009652)
 
     T_3E = np.eye(4)
     T_3E[:3, 3] = p_virtual
