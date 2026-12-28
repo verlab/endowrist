@@ -6,7 +6,7 @@ import numpy as np
 model = mujoco.MjModel.from_xml_path("mjmodel.xml")
 data = mujoco.MjData(model)
 
-# ID das juntas
+# Joint ids
 pos_x = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "pos_x")
 pos_y = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "pos_y")
 pos_z = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "pos_z")
@@ -15,7 +15,7 @@ wrist_pitch = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "wrist_pitch")
 wrist_yaw = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "wrist_yaw")
 jaw = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "jaw")
 
-# Índice de cada junta dentro de data.qpos
+# Index of each joint in data.qpos
 idx_x = model.jnt_qposadr[pos_x]
 idx_y = model.jnt_qposadr[pos_y]
 idx_z = model.jnt_qposadr[pos_z]
@@ -24,7 +24,7 @@ idx_wrist_pitch = model.jnt_qposadr[wrist_pitch]
 idx_wrist_yaw = model.jnt_qposadr[wrist_yaw]
 idx_jaw = model.jnt_qposadr[jaw]
 
-# Modelo Cinemático Direto
+# Forward kinematic model
 def kinematic_model(q_roll, q_pitch, q_yaw, pos_x, pos_y, pos_z):
 
     def dh_matrix(a, alpha, d, theta):
@@ -86,7 +86,7 @@ def kinematic_model(q_roll, q_pitch, q_yaw, pos_x, pos_y, pos_z):
 with mujoco.viewer.launch_passive(model, data) as viewer:
     while viewer.is_running():
 
-        # Fixando a posição
+        # Hold the base position
         data.qpos[idx_x] = 0
         data.qpos[idx_y] = 0
         data.qpos[idx_z] = 0
@@ -103,7 +103,7 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
         kinematic_model(q_roll, q_pitch, q_yaw, pos_x=0 , pos_y=0, pos_z=0)
         
-        # Posição obtida pelo simulador
+        # Tip position from the simulator
         tip_id = mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_SITE, "gripper_tip")
         position_mujoco = data.site_xpos[tip_id].copy()
         print(position_mujoco)

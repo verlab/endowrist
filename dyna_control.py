@@ -33,7 +33,7 @@ jaw2_qpos = model.jnt_qposadr[jaw2_id]
 jaw1_dof = model.jnt_dofadr[jaw1_id]
 jaw2_dof = model.jnt_dofadr[jaw2_id]
 
-# Matriz S
+# Selection matrix S (independent -> full DOFs)
 S = np.zeros((model.nv, len(joint_names)))
 
 for i, name in enumerate(joint_names):
@@ -42,7 +42,7 @@ for i, name in enumerate(joint_names):
 S[jaw1_dof, 3] = 0.5
 S[jaw2_dof, 3] = -0.5
 
-# Modelo Dinâmico Direto
+# Inverse dynamic model
 def dynamic_model(q, q_dot, q_ddot):
 
     data_dyn.qpos[:] = model.qpos0
@@ -50,7 +50,7 @@ def dynamic_model(q, q_dot, q_ddot):
     for i, name in enumerate(joint_names):
         data_dyn.qpos[qpos_adr[name]] = q[i]
 
-    # Posições das garras dependentes
+    # Dependent jaw positions
     data_dyn.qpos[jaw1_qpos] = 0.5 * q[3]
     data_dyn.qpos[jaw2_qpos] = -0.5 * q[3]
 
@@ -71,7 +71,7 @@ def dynamic_model(q, q_dot, q_ddot):
     return tau[:4]
 
 
-# Configuração inicial
+# Initial configuration
 mujoco.mj_resetData(model, data)
 
 for name in joint_names[4:]:
@@ -82,7 +82,7 @@ data.ctrl[:] = 0.0
 
 mujoco.mj_forward(model, data)
 
-# Velocidades desejadas
+# Desired velocities
 v_roll = 0.1
 v_pitch = 0.1
 v_yaw = 0.1
@@ -98,12 +98,12 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
             for _ in range(10):
 
-                # Fixação das juntas prismáticas
+                # Hold the prismatic joints
                 for name in joint_names[4:]:
                     data.qpos[qpos_adr[name]] = 0.0
                     data.qvel[dof_adr[name]] = 0.0
 
-                # Comandos de velocidade
+                # Velocity commands
                 data.ctrl[:] = 0.0
 
                 data.ctrl[actuator_ids["roll_vel"]] = v_roll
@@ -111,17 +111,17 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
                 data.ctrl[actuator_ids["wrist_yaw_vel"]] = v_yaw
                 data.ctrl[actuator_ids["jaw_vel"]] = v_jaw
 
-                # Simulação
+                # Simulation
                 mujoco.mj_step(model, data)
 
-            # Manter prismáticas fixas após a simulação
+            # Keep the prismatic joints fixed after the step
             for name in joint_names[4:]:
                 data.qpos[qpos_adr[name]] = 0.0
                 data.qvel[dof_adr[name]] = 0.0
 
             mujoco.mj_forward(model, data)
 
-            # Estado das juntas independentes
+            # Independent joint state
             q = np.array([
                 data.qpos[qpos_adr[name]]
                 for name in joint_names
@@ -137,13 +137,13 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
                 for name in joint_names
             ])
 
-            # Aceleração das prismáticas fixas
+            # Fixed prismatic joints have zero acceleration
             q_ddot[4:] = 0.0
 
-            # Calcular torques
+            # Compute torques
             tau = dynamic_model(q, q_dot, q_ddot)
 
-            # Exibir somente os torques
+            # Print the torques only
             if data.time - last_print >= 0.1:
 
                 print(

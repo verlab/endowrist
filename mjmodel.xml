@@ -1,5 +1,5 @@
-<!-- da Vinci Xi Cadiere Forceps, REF 471049. Geometria estimada por fotogrametria (ver README.md).
-     Mesma arvore de corpos, juntas e atuadores de yuri-nunes0/endowrist/mjmodel.xml (derivado de jhu-dvrk/dvrk_model, MIT). -->
+<!-- da Vinci Xi Cadiere Forceps, REF 471049. Geometry estimated by photogrammetry (see README.md).
+     Same body tree, joints and actuators as yuri-nunes0/endowrist/mjmodel.xml (derived from jhu-dvrk/dvrk_model, MIT). -->
 <mujoco model="cadiere_471049">
   <compiler angle="radian" meshdir="meshes" boundmass="1e-4" boundinertia="1e-9"/>
   <option timestep="0.001" integrator="implicitfast" iterations="50" gravity="0 0 -9.81"/>
@@ -14,7 +14,7 @@
   <default>
     <joint damping="0.1" armature="0.01"/>
     <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
-    <!-- contype 2 / conaffinity 1: toca objetos externos padrao, nunca a si mesma -->
+    <!-- contype 2 / conaffinity 1: touches default external objects, never itself -->
     <default class="collision"><geom contype="2" conaffinity="1" group="3" mass="0" rgba=".1 .8 .3 .35" friction="1 .005 .0001" condim="4"/></default>
   </default>
 
@@ -78,7 +78,7 @@
                   <inertial pos="0 0 0" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
                   <joint name="pos_z" type="slide" axis="0 0 1" range="-1 1"/>
 
-                  <!-- carcaca: face dos discos a L_PIVOT = 0.532 m do eixo de pitch -->
+                  <!-- housing: disc face at L_PIVOT = 0.532 m from the pitch axis -->
                   <body name="housing_link" pos="-0.025 0 -0.0650">
                     <geom class="visual" name="v_base_plate" mesh="base_plate" material="base_grey" mass="0"/>
                     <geom class="visual" name="v_coin" mesh="coin" material="brass" mass="0"/>
