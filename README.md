@@ -10,6 +10,7 @@ MuJoCo and URDF models of da Vinci EndoWrist instruments, with forward kinematic
 | Instrument | Files | Geometry |
 |---|---|---|
 | **Cadiere Forceps 471049** (da Vinci Xi), main model | `mjmodel.xml`, `urdf/`, `meshes/`, `cad/` | Parametric CAD reconstructed from photos |
+| **8 more instruments** (graspers, scissors, needle driver, energy, staplers) | [`instruments/`](instruments/README.md) | dVRK jaw meshes or approximations; accuracy varies per instrument |
 | Large Needle Driver 420006 (da Vinci S/Si) | `models/420006/` | Primitive shapes; original model of the upstream repository |
 
 ## Contents
@@ -61,6 +62,8 @@ kine_control.py        forward kinematics (DH) vs MuJoCo
 dyna_control.py        inverse dynamics (joint torques)
 check_model.py         headless model checks
 examples/              wrist motion and tissue palpation demos
+instruments/           8 more instruments (MJCF + URDF each), see instruments/README.md
+check_instruments.py   headless checks for instruments/
 models/420006/         Large Needle Driver 420006 model and controllers
 docs/                  figures and demo videos
 ```
@@ -140,6 +143,7 @@ Fifteen photos of the instrument served as reference. The housing dimensions and
 pip install cadquery trimesh scipy
 python cad/build_cadiere.py    # OBJ meshes, STEP and GLB
 python cad/generate_urdf.py    # URDF from mjmodel.xml
+python cad/build_instruments.py    # everything in instruments/ (also needs shapely)
 ```
 
 The parameters are at the top of `cad/build_cadiere.py`. If you change `L_PIVOT`, `PY` or `TIP`, also update the positions in `mjmodel.xml` and `kine_control.py`.
@@ -148,6 +152,6 @@ The URDF uses relative mesh paths (`../meshes`). For ROS, replace them with `pac
 
 ## Credits and license
 
-The kinematic structure is derived from [jhu-dvrk/dvrk_model](https://github.com/jhu-dvrk/dvrk_model) (MIT, see `LICENSE-dvrk_model`). The original 420006 model and controllers are by Yuri Nunes ([yuri-nunes0/endowrist](https://github.com/yuri-nunes0/endowrist)). This repository is released under the MIT license (`LICENSE`).
+The kinematic structure is derived from [jhu-dvrk/dvrk_model](https://github.com/jhu-dvrk/dvrk_model) (MIT, see `LICENSE-dvrk_model`). The jaws of the ProGrasp, Monopolar Curved Scissors and Mega SutureCut models, and two wrist clevises, are meshes from the same project (`cad/third_party/dvrk`). The original 420006 model and controllers are by Yuri Nunes ([yuri-nunes0/endowrist](https://github.com/yuri-nunes0/endowrist)). This repository is released under the MIT license (`LICENSE`).
 
 This is an academic project with no affiliation with Intuitive Surgical. EndoWrist and da Vinci are trademarks of Intuitive Surgical.
